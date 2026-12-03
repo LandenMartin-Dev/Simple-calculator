@@ -1,13 +1,17 @@
+from src.graph import graph, plot
 from src.operands import *
 from src.gui import *
 from sys import exit
 
 import math
+import os
 
 
 
 def init() -> None:
-    show_menu()
+    global mode
+    mode = "/calc"
+    menu_calc()
 
 
 
@@ -45,24 +49,36 @@ class loop:
 
 
 def main() -> None:
+    global mode
     choice = input("Select your operation: ").strip()
     if choice == "0":
         print("Thank you for using the calculator!")
         exit(0)
 
-    result = -1
 
+    if "/" in choice:
+        if choice == "/calc" or choice == "/plt":
+            os.system("cls" if os.name == "nt" else "clear")
+            mode = choice
+
+
+    result = -1
     try:
-        if choice in ["1", "2", "3", "4", "5", "7"]:
+        if choice in ["1", "2", "3", "4", "5", "7"] and mode == "/calc":
             num1 = float(input("Enter first number: "))
             num2 = float(input("Enter second number: "))
             num1, num2, choice = float(num1), float(num2), str(choice)
             result = loop(num1, num2, choice).basic()
 
-        elif choice in ["6", "8", "9"]:
+        elif choice in ["6", "8", "9"] and mode == "/calc":
             num1 = float(input("Enter a number: "))
             num1, choice = float(num1), str(choice)
             result = loop(num1, 0.0, choice).advanced()
+
+        elif mode == "/plt":
+            print("input an expression")
+            exe: str = input("y = ")
+            plot(graph(exe))
 
         else:
             print("Invalid choice! Select between 0 and 9.")

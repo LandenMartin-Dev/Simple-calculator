@@ -1,5 +1,5 @@
 
-def show_menu():
+def menu_calc():
     print("\n" + "=" * 40)
     print("       PROFESSIONAL CALCULATOR")
     print("=" * 40)
@@ -14,3 +14,5 @@ def show_menu():
     print("9. Logarithm (Base 10)")
     print("0. Exit")
     print("=" * 40)
+    print("/calc -- calculate normal")
+    print("/plt -- plot a graph")
